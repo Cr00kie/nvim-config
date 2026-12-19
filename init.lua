@@ -53,6 +53,11 @@ vim.pack.add({
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
 	"https://github.com/windwp/nvim-autopairs",
+	"https://github.com/nvim-neo-tree/neo-tree.nvim",
+		-- dependencies
+		"https://github.com/nvim-lua/plenary.nvim",
+		"https://github.com/MunifTanjim/nui.nvim",
+		"https://github.com/nvim-tree/nvim-web-devicons",
 })
 
 -- =================== Theme ==================
@@ -71,7 +76,7 @@ require("lualine").setup()
 
 -- ============ KEYMAPS ===============
 -- Open netrw explorer with space e
-vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>e", "<Cmd>Neotree toggle<CR>")
 
 -- FZF keymaps
 local fzf = require("fzf-lua")
@@ -83,7 +88,9 @@ vim.keymap.set("n", "<leader>fb", fzf.files, { desc = "Buffers" })
 -- Autopairs
 require("nvim-autopairs").setup()
 
-
+require("neo-tree").setup({
+	close_if_last_window = true
+})
 
 
 -- ============= LSP ================
